@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - The Ad Hustle</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #2563eb;
+            --secondary-red: #ef4444;
+            --accent-yellow: #fbbf24;
+            --cream: #fef7ed;
+            --light-cream: #fffbf5;
+            --dark-blue: #1e40af;
+            --light-blue: #dbeafe;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--light-cream);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--light-blue) 100%);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-blue);
+        }
+
+        /* Hero Section */
+        .services-hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-red) 100%);
+            padding: 8rem 0 4rem;
+            text-align: center;
+            color: white;
+        }
+
+        .services-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .services-hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Services Grid */
+        .services-section {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+            align-items: start;
+        }
+
+        .service-card {
+            background: transparent;
+            width: 100%;
+            height: 400px;
+            perspective: 1000px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card:hover {
+            z-index: 10;
+            position: relative;
+            transform: translateZ(0);
+        }
+
+        .service-card:hover .card-inner {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 15;
+        }
+
+        .card-inner:hover {
+            height: auto;
+            min-height: 400px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .service-card:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2.5rem;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, var(--secondary-red) 0%, #dc2626 100%);
+            color: white;
+            position: relative;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #1d4ed8 100%);
+            color: white;
+            transform: rotateY(180deg);
+            justify-content: flex-start;
+            text-align: left;
+            border-left-color: var(--accent-yellow);
+            overflow-y: auto;
+        }
+
+        .service-card:hover .card-front {
+            border-left-color: var(--secondary-red);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .front-title {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .front-subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 1rem;
+            line-height: 1.6;
+            max-width: 280px;
+            text-align: center;
+        }
+
+        .service-card h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .service-description {
+            color: rgba(255,255,255,0.9);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .service-features li {
+            padding: 0.5rem 0;
+            color: rgba(255,255,255,0.95);
+            position: relative;
+            padding-left: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-yellow);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .service-cta {
+            background: linear-gradient(45deg, var(--accent-yellow), white);
+            color: var(--dark-blue);
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            width: 100%;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .service-cta:hover {
+            background: linear-gradient(45deg, white, var(--accent-yellow));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, var(--accent-yellow) 0%, var(--cream) 100%);
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            color: var(--dark-blue);
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .main-cta {
+            background: linear-gradient(45deg, var(--secondary-red), var(--primary-blue));
+            color: white;
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+        }
+
+        .main-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Process Section */
+        .process-section {
+            padding: 4rem 0;
+            background: var(--light-cream);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--dark-blue);
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .process-step {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--accent-yellow), var(--secondary-red));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            margin: 0 auto 1rem;
+            font-size: 1.2rem;
+        }
+
+        .process-step h4 {
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-blue), var(--primary-blue));
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--accent-yellow);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-yellow);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .services-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .service-card {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">The Ad Hustle</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="services-hero">
+        <div class="container">
+            <h1>Our Digital Marketing Services</h1>
+            <p>From lead generation to brand building, we offer comprehensive digital marketing solutions that drive real results for your business.</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section">
+        <div class="container">
+            <h2 class="section-title">What We Do Best</h2>
+            
+            <div class="services-grid">
+                <!-- Google Ads -->
+                <div class="service-card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="service-icon">🎯</div>
+                            <h3 class="front-title">Google Ads</h3>
+                            <p class="front-subtitle">Drive immediate traffic and qualified leads with targeted advertising</p>
+                        </div>
+                        <div class="card-back">
+                            <h3>Google Ads</h3>
+                            <p class="service-description">Drive immediate traffic and qualified leads with targeted Google Ads campaigns. We optimize for maximum ROI and ensure your ads reach the right audience at the right time.</p>
+                            <ul class="service-features">
+                                <li>Search & Display Campaigns</li>
+                                <li>Keyword Research & Optimization</li>
+                                <li>Landing Page Optimization</li>
+                                <li>Conversion Tracking & Analytics</li>
+                            </ul>
+                            <button class="service-cta">Get Started with Google Ads</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Facebook Ads -->
+                <div class="service-card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="service-icon">📱</div>
+                            <h3 class="front-title">Facebook Ads</h3>
+                            <p class="front-subtitle">Connect with your ideal customers on Facebook and Instagram</p>
+                        </div>
+                        <div class="card-back">
+                            <h3>Facebook Ads</h3>
+                            <p class="service-description">Connect with your ideal customers on Facebook and Instagram through highly targeted social media advertising campaigns that boost engagement and drive conversions.</p>
+                            <ul class="service-features">
+                                <li>Facebook & Instagram Campaigns</li>
+                                <li>Audience Targeting & Retargeting</li>
+                                <li>Creative Design & A/B Testing</li>
+                                <li>Lead Generation Campaigns</li>
+                            </ul>
+                            <button class="service-cta">Launch Facebook Campaigns</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- YouTube Ads -->
+                <div class="service-card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="service-icon">▶️</div>
+                            <h3 class="front-title">YouTube Ads</h3>
+                            <p class="front-subtitle">Capture attention with compelling video advertisements</p>
+                        </div>
+                        <div class="card-back">
+                            <h3>YouTube Ads</h3>
+                            <p class="service-description">Capture attention with compelling video advertisements on YouTube. We create engaging video campaigns that tell your story and drive action from viewers.</p>
+                            <ul class="service-features">
+                                <li>Video Ad Creation & Production</li>
+                                <li>TrueView & Bumper Ads</li>
+                                <li>Audience Targeting</li>
+                                <li>Performance Optimization</li>
+                            </ul>
+                            <button class="service-cta">Start YouTube Advertising</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Social Media -->
+                <div class="service-card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="service-icon">📲</div>
+                            <h3 class="front-title">Social Media Management</h3>
+                            <p class="front-subtitle">Build a strong social media presence across all platforms</p>
+                        </div>
+                        <div class="card-back">
+                            <h3>Social Media Management</h3>
+                            <p class="service-description">Build a strong social media presence across all platforms. We create engaging content, manage your communities, and grow your following organically.</p>
+                            <ul class="service-features">
+                                <li>Content Creation & Scheduling</li>
+                                <li>Community Management</li>
+                                <li>Social Media Strategy</li>
+                                <li>Analytics & Reporting</li>
+                            </ul>
+                            <button class="service-cta">Boost Social Presence</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Website Development -->
+                <div class="service-card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="service-icon">💻</div>
+                            <h3 class="front-title">Website Development</h3>
+                            <p class="front-subtitle">Create stunning, high-converting websites for your brand</p>
+                        </div>
+                        <div class="card-back">
+                            <h3>Website Development</h3>
+                            <p class="service-description">Create stunning, high-converting websites that represent your brand perfectly. Our websites are mobile-responsive, fast-loading, and optimized for conversions.</p>
+                            <ul class="service-features">
+                                <li>Custom Website Design</li>
+                                <li>Mobile-Responsive Development</li>
+                                <li>E-commerce Solutions</li>
+                                <li>Speed & SEO Optimization</li>
+                            </ul>
+                            <button class="service-cta">Build Your Website</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEO -->
+                <div class="service-card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="service-icon">🔍</div>
+                            <h3 class="front-title">Search Engine Optimization</h3>
+                            <p class="front-subtitle">Improve your organic search rankings and drive traffic</p>
+                        </div>
+                        <div class="card-back">
+                            <h3>Search Engine Optimization</h3>
+                            <p class="service-description">Improve your organic search rankings and drive long-term traffic growth. Our SEO strategies help you dominate search results for your target keywords.</p>
+                            <ul class="service-features">
+                                <li>On-Page & Technical SEO</li>
+                                <li>Keyword Research & Strategy</li>
+                                <li>Link Building Campaigns</li>
+                                <li>Local SEO Optimization</li>
+                            </ul>
+                            <button class="service-cta">Improve Search Rankings</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Marketing -->
+                <div class="service-card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="service-icon">✍️</div>
+                            <h3 class="front-title">Content Marketing</h3>
+                            <p class="front-subtitle">Attract and engage your audience with valuable content</p>
+                        </div>
+                        <div class="card-back">
+                            <h3>Content Marketing</h3>
+                            <p class="service-description">Attract and engage your audience with valuable, relevant content. We create content strategies that build trust, authority, and drive customer action.</p>
+                            <ul class="service-features">
+                                <li>Content Strategy & Planning</li>
+                                <li>Blog Writing & Articles</li>
+                                <li>Video Content Creation</li>
+                                <li>Infographics & Visual Content</li>
+                            </ul>
+                            <button class="service-cta">Start Content Marketing</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email Marketing -->
+                <div class="service-card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="service-icon">📧</div>
+                            <h3 class="front-title">Email Marketing</h3>
+                            <p class="front-subtitle">Build lasting relationships through strategic email campaigns</p>
+                        </div>
+                        <div class="card-back">
+                            <h3>Email Marketing</h3>
+                            <p class="service-description">Build lasting relationships with your customers through strategic email campaigns. We create personalized email sequences that nurture leads and drive repeat business.</p>
+                            <ul class="service-features">
+                                <li>Email Campaign Design & Setup</li>
+                                <li>Automated Drip Sequences</li>
+                                <li>List Building & Segmentation</li>
+                                <li>A/B Testing & Analytics</li>
+                            </ul>
+                            <button class="service-cta">Launch Email Campaigns</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+        <div class="container">
+            <h2 class="section-title">Our Proven Process</h2>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h4>Discovery & Strategy</h4>
+                    <p>We analyze your business, competitors, and target audience to create a winning strategy.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h4>Campaign Setup</h4>
+                    <p>Our experts set up optimized campaigns across your chosen platforms with precision targeting.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h4>Launch & Monitor</h4>
+                    <p>We launch your campaigns and continuously monitor performance for optimal results.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h4>Optimize & Scale</h4>
+                    <p>Based on data insights, we optimize and scale successful campaigns for maximum ROI.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Grow Your Business?</h2>
+            <p>Let's discuss how our digital marketing services can help you achieve your business goals. Get started with a free consultation today!</p>
+            <a href="contact.html" class="main-cta">Get Free Consultation</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <a href="#google-ads">Google Ads</a>
+                    <a href="#facebook-ads">Facebook Ads</a>
+                    <a href="#seo">SEO</a>
+                    <a href="#social-media">Social Media</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>WhatsApp Support Available</p>
+                    <p>Email: info@theadhustle.com</p>
+                    <p>Mon-Sat: 9AM-6PM</p>
+                </div>
+            </div>
+            <hr style="border: 1px solid rgba(255,255,255,0.2); margin: 2rem 0;">
+            <p>&copy; 2024 The Ad Hustle. Your growth, our mission.</p>
+        </div>
+    </footer>
+</body>
+</html>

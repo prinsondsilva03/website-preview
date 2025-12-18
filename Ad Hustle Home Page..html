@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ad Hustle - We Hustle for Your Leads</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #2563eb;
+            --secondary-red: #ef4444;
+            --accent-yellow: #fbbf24;
+            --cream: #fef7ed;
+            --light-cream: #fffbf5;
+            --dark-blue: #1e40af;
+            --light-blue: #dbeafe;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--light-cream);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--light-blue) 100%);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--light-blue) 50%, var(--accent-yellow) 100%);
+            padding: 8rem 0 4rem;
+            text-align: center;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-blue);
+            font-weight: bold;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            color: var(--text-dark);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 500;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, var(--secondary-red), var(--primary-blue));
+            color: white;
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Promise Section */
+        .promise {
+            padding: 3rem 0;
+            background: var(--light-cream);
+            text-align: center;
+        }
+
+        .promise h2 {
+            font-size: 2rem;
+            color: var(--secondary-red);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--dark-blue);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .service-card {
+            background: var(--light-cream);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border-left: 5px solid var(--accent-yellow);
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .service-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .service-cta {
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .service-cta:hover {
+            background: var(--dark-blue);
+        }
+
+        /* Why Choose Us */
+        .why-choose {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, var(--light-blue) 0%, var(--cream) 100%);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-bottom: 4px solid var(--secondary-red);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(45deg, var(--accent-yellow), var(--secondary-red));
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        /* Work Results */
+        .work-results {
+            padding: 4rem 0;
+            background: var(--light-cream);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .result-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-top: 4px solid var(--primary-blue);
+        }
+
+        .result-card h4 {
+            color: var(--secondary-red);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .result-highlight {
+            color: var(--primary-blue);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-red));
+            color: white;
+        }
+
+        .testimonials .section-title {
+            color: white;
+        }
+
+        .testimonial {
+            background: rgba(255,255,255,0.1);
+            padding: 2.5rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .testimonial p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .client-name {
+            font-weight: bold;
+            color: var(--accent-yellow);
+        }
+
+        /* Client Logos */
+        .client-logos {
+            padding: 3rem 0;
+            background: white;
+            text-align: center;
+        }
+
+        .logos-container {
+            overflow: hidden;
+            white-space: nowrap;
+            margin-top: 2rem;
+            padding: 20px 0;
+        }
+
+        .logos-track {
+            display: inline-block;
+            animation: scroll-logos 20s linear infinite;
+        }
+
+        .client-logo {
+            height: 60px;
+            width: 150px;
+            margin: 0 30px;
+            filter: grayscale(70%);
+            transition: filter 0.3s;
+            display: inline-block;
+            vertical-align: middle;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .client-logo:hover {
+            filter: grayscale(0%);
+        }
+
+        @keyframes scroll-logos {
+            0% {
+                transform: translateX(100%);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-blue), var(--primary-blue));
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--accent-yellow);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-yellow);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">The Ad Hustle</div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Drive Your Success</h1>
+            <p class="hero-subtitle">You Be in the Backseat & We Drive Your Business Forward</p>
+            <a href="contact.html" class="cta-button">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Promise Section -->
+    <section class="promise">
+        <div class="container">
+            <h2>Our Hustle, Your Profit, That's Our Promise</h2>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="container">
+            <h2 class="section-title">Services We Offer</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Lead Generation</h3>
+                    <p>We help local businesses attract potential customers through targeted online advertisements, ensuring your services reach the right audience.</p>
+                    <button class="service-cta">Discover More</button>
+                </div>
+                <div class="service-card">
+                    <h3>SEO Optimization</h3>
+                    <p>Optimizing your online presence to improve search rankings, making it easier for clients to find you on Google.</p>
+                    <button class="service-cta">Learn More</button>
+                </div>
+                <div class="service-card">
+                    <h3>Social Media Ads</h3>
+                    <p>We create engaging ads on social platforms to connect with your target customers, driving traffic and boosting leads.</p>
+                    <button class="service-cta">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-choose">
+        <div class="container">
+            <h2 class="section-title">Why Choose Us for Your Growth</h2>
+            <p style="text-align: center; font-size: 1.1rem; max-width: 800px; margin: 0 auto;">We specialize in driving results for local businesses. With targeted online advertising strategies, we help you connect with potential clients where they spend the most time—online.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h4>Targeted Approach</h4>
+                    <p>We focus on reaching your ideal customers with precision targeting and data-driven strategies.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h4>Measurable Results</h4>
+                    <p>Every campaign is tracked and optimized for maximum ROI and sustainable business growth.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h4>Direct Support</h4>
+                    <p>Connect with us instantly on WhatsApp for real-time support and quick responses.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h4>Proven Success</h4>
+                    <p>Our track record speaks for itself with consistent results across different industries.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Results -->
+    <section class="work-results">
+        <div class="container">
+            <h2 class="section-title">Explore Results That Matter</h2>
+            <p style="text-align: center; font-size: 1.1rem;">Check out the impact we've made for local businesses just like yours.</p>
+            
+            <div class="results-grid">
+                <div class="result-card">
+                    <h4>Amazon Marketing Success</h4>
+                    <p>We helped a Mumbai-based Amazon seller, UrbanAura Living, scale their online business from scratch. Created a fully SEO Optimized Amazon Brand Store and launched targeted Amazon Sponsored Ads campaigns focused on high-intent buyers.</p>
+                    <p class="result-highlight">Result: 3.6x return on ad spend (ROAS) within 4 weeks</p>
+                </div>
+                <div class="result-card">
+                    <h4>Gym Growth Story</h4>
+                    <p>For a local gym, we designed a campaign that brought in over 200 new members in just a month. Our effective use of social media allowed them to reach a targeted audience eager for fitness solutions.</p>
+                    <p class="result-highlight">Result: 200+ new members in 30 days</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Your Success, Our Mission</h2>
+            <p style="text-align: center; font-size: 1.1rem;">Hear What Our Clients Have to Say About Us</p>
+            
+            <div class="testimonial">
+                <p>"It's been a great experience working together. From handling our ads to building up our social media, everything was managed smoothly and professionally. The growth we've seen—both in visibility and customer interest—has been amazing. I genuinely appreciate the dedication and the strategic approach they brought to the table."</p>
+                <div class="client-name">Matthew Sunny - Founder, Korean Hairline</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Logos -->
+    <section class="client-logos">
+        <div class="container">
+            <h3 style="color: var(--primary-blue); margin-bottom: 1rem;">Trusted by Growing Businesses</h3>
+            <div class="logos-container">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDUwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDQ1MCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0xMTAuOTU5IDg3LjM0NTJDOTcuNzU4MSA4Ny4zNDUyIDg0LjU1NjkgOTEuMzEyNSA3NC44MDU3IDk5LjI0N0M2NS4wNTQ0IDEwNy4xODIgNTkuMTQ5NSAxMTkuMTIzIDU5LjE0OTUgMTMxLjQ1MkM1OS4xNDk1IDE0My43ODIgNjUuMDU0NCAxNTUuNzIzIDc0LjgwNTcgMTYzLjY1OEM4NC41NTY5IDE3MS41OTMgOTcuNzU4MSAxNzUuNTYgMTEwLjk1OSAxNzUuNTZDMTI0LjE2IDE3NS41NiAxMzcuMzYxIDE3MS41OTMgMTQ3LjExMiAxNjMuNjU4QzE1Ni44NjQgMTU1LjcyMyAxNjIuNzY5IDE0My43ODIgMTYyLjc2OSAxMzEuNDUyQzE2Mi43NjkgMTE5LjEyMyAxNTYuODY0IDEwNy4xODIgMTQ3LjExMiA5OS4yNDdDMTM3LjM2MSA5MS4zMTI1IDEyNC4xNiA4Ny4zNDUyIDExMC45NTkgODcuMzQ1MloiIGZpbGw9IiM3REQ5RjYiLz4KPHA+CjxwYXRoIGQ9Ik0xODAuMDE5IDEzMS40NTJDMTgwLjAxOSAxMDAuMjI1IDIwNS4yNDggNzQuOTk2IDIzNi40NzUgNzQuOTk2QzI2Ny43MDIgNzQuOTk2IDI5Mi45MzEgMTAwLjIyNSAyOTIuOTMxIDEzMS40NTJDMjkyLjkzMSAxNjIuNjc5IDI2Ny43MDIgMTg3LjkwOCAyMzYuNDc1IDE4Ny45MDhIMjI0LjE0NUMyMTcuOTc4IDE4Ny45MDggMTk2LjI5NiAxODcuOTA4IDE5MC41NjcgMTg3LjkwOFYxNDMuNzgySDIzNi40NzRDMjYwLjM4MSAxNDMuNzgyIDI4MC41NjEgMTIzLjYwMiAyODAuNTYxIDk5LjY5NTNDMjgwLjU2MSA3NS43ODg4IDI2MC4zODEgNTUuNjA4OCAyMzYuNDc0IDU1LjYwODhDMjEyLjU2NiA1NS42MDg4IDE5Mi4zODYgNzUuNzg4OCAxOTIuMzg2IDk5LjY5NTNIMTgwLjAyOEM1OS4xNSA5OS42OTUzIDU5LjE1IDEzMS40NTIgNTkuMTUgMTMxLjQ1MlYxNDMuNzgyQzU5LjE1IDE2Mi42NzkgNTkuMTUgMTg3LjkwOCA1OS4xNSAxODcuOTA4TDU5LjE1IDIwMC4yMzdDNTkuMTUgMjMxLjQ2NCA4NC4zNzggMjU2LjY5MyAxMTUuNjA1IDI1Ni42OTNDMTQ2LjgzMyAyNTYuNjkzIDE3Mi4wNjEgMjMxLjQ2NCAxNzIuMDYxIDIwMC4yMzdWMTg3LjkwOEgxODAuMDE5VjEzMS40NTJaIiBmaWxsPSIjN0REOUY2Ii8+CjwvcGF0aD4KPHA+CjwvZz4KPC9zdmc+" alt="School of Shark" class="client-logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgdmlld0JveD0iMCAwIDIwMCAxNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJUcmlwcHktTGxhbWEiPgo8cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iIzU5QkZGRiIvPgo8cGF0aCBkPSJNMTMgMTFDMTMgMTUuNDE4MyAxNi41ODE3IDE5IDIxIDE5QzI1LjQxODMgMTkgMjkgMTUuNDE4MyAyOSAxMUMyOSA2LjU4MTcyIDI1LjQxODMgMyAyMSAzQzE2LjU4MTcgMyAxMyA2LjU4MTcyIDEzIDExWiIgZmlsbD0iI0Y5Rjg0NyIvPgo8cGF0aCBkPSJNMjEgM0MxNi41ODE3IDMgMTMgNi41ODE3MiAxMyAxMUMxMyAxNS40MTgzIDE2LjU4MTcgMTkgMjEgMTlDMjUuNDE4MyAxOSAyOSAxNS40MTgzIDI5IDExQzI5IDYuNTgxNzIgMjUuNDE4MyAzIDIxIDNaTTIxIDUuNUMyNC4wMzc2IDUuNSAyNi41IDcuOTYyNDMgMjYuNSAxMUMyNi41IDE0LjAzNzYgMjQuMDM3NiAxNi41IDIxIDE2LjVDMTcuOTYyNCAxNi41IDE1LjUgMTQuMDM3NiAxNS41IDExQzE1LjUgNy45NjI0MyAxNy45NjI0IDUuNSAyMSA1LjVaIiBmaWxsPSIjRkZGRkZGIi8+CjxnIGlkPSJsbGFtYSI+CjxwYXRoIGQ9Ik0xNCAxOEM5IDIwIDkgMzUgMTIgMzVMMTYgMzVDMTYgMzMgMTYgMzEgMTggMzFMMjcgMzFDMjggMzEgMjkgMzMgMjkgMzVIMzNDMzYgMzUgMzYgMjAgMzEgMThMMTQgMThaIiBmaWxsPSIjRkZGRkZGIi8+CjxjaXJjbGUgY3g9IjE3IiBjeT0iMjQiIHI9IjIiIGZpbGw9IiMwMDAwMDAiLz4KPGNpcmNsZSBjeD0iMjciIGN5PSIyNCIgcj0iMiIgZmlsbD0iIzAwMDAwMCIvPgo8ZWxsaXBzZSBjeD0iMjIiIGN5PSIyOCIgcng9IjEuNSIgcnk9IjEiIGZpbGw9IiNGRjU5OTMiLz4KPHJlY3QgeD0iMjAiIHk9IjMyIiB3aWR0aD0iNCIgaGVpZ2h0PSIxLjUiIGZpbGw9IiMwMDAwMDAiLz4KPHJlY3QgeD0iMTciIHk9IjE3IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiByeD0iMSIgZmlsbD0iI0Y1OUYwMCIvPgo8cmVjdCB4PSIyNCIgeT0iMTciIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIHJ4PSIxIiBmaWxsPSIjRjU5RjAwIi8+CjwvZz4KPGc+CjxwYXRoIGQ9Ik01MCA2NFYxMDBINzJWNzJIODBWMTAwSDEwNFY2NEg1MFoiIGZpbGw9IiNGRkQ3MDAiLz4KPHA+PHBhdGggZD0iTTEwNCA3MlY4OEgxMjBWNzJIMTA0WiIgZmlsbD0iI0ZGRDcwMCIvPjwvcD4KPHA+PHBhdGggZD0iTTEyMCA4NFYxMDBIMTQwVjg0SDEyMFoiIGZpbGw9IiNGRkQ3MDAiLz48L3A+CjxwYXRoIGQ9Ik0xNDAgODBWMTA4SDE3MlY4MEgxNDBaIiBmaWxsPSIjRkZENzAwIi8+CjwvZz4KPC9nPgo8L3N2Zz4=" alt="Trippy Llama" class="client-logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDIwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJBTlEtRmFybXMiPgo8cGF0aCBkPSJNMzAgMjBDMjUgMjAgMjAgMjUgMjAgMzBWNTBDMjAgNTUgMjUgNjAgMzAgNjBINzBDNzUgNjAgODAgNTUgODAgNTBWMzBDODAgMjUgNzUgMjAgNzAgMjBIMzBaIiBmaWxsPSIjRDBEMEQwIi8+CjxwYXRoIGQ9Ik02MCAzMEM2MCAyNSA1NSAyMCA1MCAyMEM0NSAyMCA0MCAyNSA0MCAzMFY0MFYzMFoiIGZpbGw9IiNEMEQwRDAiLz4KPHA+CjxnIGlkPSJhbnEtdGV4dCI+CjxwYXRoIGQ9Ik0yNSA4MEMyNSA3NiAyOCA3MyAzMiA3M0g0OEM1MiA3MyA1NSA3NiA1NSA4MEM1NSA4NCA1MiA4NyA0OCA4N0gzMkMyOCA4NyAyNSA4NCAyNSA4MFoiIGZpbGw9IiNEQzI2MjYiLz4KPHA+PHBhdGggZD0iTTY1IDgwQzY1IDc2IDY4IDczIDcyIDczSDg4Qzk2IDczIDk5IDc2IDk5IDgwQzk5IDg0IDk2IDg3IDk2IDg3SDE4OEM5MiA4NyA4OSA4NCA4OSA4MEMxMDIgNzggMTA1IDgwIDEwOCA4MEMxMTIgODAgMTE1IDg0IDExNSA4NEMxMTIgODcgMTEyIDg3IDEwOCA4N0M5NSA4NyA5NiA4NCA5NiA4MEMxMDggODAgMTA4IDc3IDEwOCA3M0gxMTJDMTE2IDczIDExOSA3NiAxMTkgODBDMTE5IDg0IDExNiA4NyAxMTIgODdIMTM2QzEzMiA4NyAxMjkgODQgMTI5IDgwQzEyOSA3NiAxMzIgNzMgMTM2IDczSDE0NEMxNDggNzMgMTUxIDc2IDE1MSA4MEMxNTEgODQgMTQ4IDg3IDE0NCA4N0gxMzJDMTI4IDg3IDEyNSA4NCAxMjUgODBaIiBmaWxsPSIjREM5QTAwIi8+CjwvZz4KPGc+CjxwYXRoIGQ9Ik0zMCAxNUwyNSAyMCBMIDM1IDIwWiIgZmlsbD0iI0QwRDBEMCIvPgo8L2c+CjwvZz4KPC9zdmc+" alt="ANQ Farms & Resorts" class="client-logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjUwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDI1MCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJBbmF5YS1Ib3NwaXRhbCI+CjxjaXJjbGUgY3g9IjMwIiBjeT0iNDAiIHI9IjE1IiBmaWxsPSIjMDBBQkNCIi8+CjxwYXRoIGQ9Ik0yNSAzNUM0MC4yIDMwIDQ1IDM5IDQ1IDQ1QzQ1IDUwIDQwIDU1IDMwIDU1QzIwIDU1IDE1IDUwIDE1IDQ1QzE1IDM5IDE5LjggMzAgMjUgMzVaIiBmaWxsPSIjMDBBQkNCIi8+CjxwYXRoIGQ9Ik0zNCA0MkMzNCAzOSAzMSAzNiAyOCAzNkMyNSAzNiAyMiAzOSAyMiA0MkMyMiA0NSAyNSA0OCAyOCA0OEMzMSA0OCAzNCA0NSAzNCA0MloiIGZpbGw9IiNGRkZGRkYiLz4KPGc+CjxwYXRoIGQ9Ik04MCA0MEwxMDAgMzVMMTIwIDQwTDEwMCA0NVoiIGZpbGw9IiMwMEFCQ0IiLz4KPHA+PHBhdGggZD0iTTEzMCA0MEM0LjQgNDAgNDAgMzUgNzAgMzVIOTBIMTEwSDEzMFY0MFoiIGZpbGw9IiMwMDg3QTYiLz4KPC9nPgo8Zz4KPHA+PHBhdGggZD0iTTgwIDY1SDE4MFY3NUg4MFY2NVoiIGZpbGw9IiMwMDg3QTYiLz4KPHA+CjxwYXRoIGQ9Ik04MCA4MEgxODBWODdIODBWODBaIiBmaWxsPSIjMDA4N0E2Ii8+CjwvZz4KPC9nPgo8L3N2Zz4=" alt="Anaya Hospital" class="client-logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDMwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJQU1NMIj4KPGNpcmNsZSBjeD0iMzAiIGN5PSI0MCIgcj0iMjAiIGZpbGw9IiMwMDk5OTkiLz4KPHA+CjxwYXRoIGQ9Ik0yNSAzNUM0MCAzMCA0NiAzNSA0NSA0NUM0NSA1NSAzNiA2MCAyNSA1NUM4IDUwIDEyIDM1IDI1IDM1WiIgZmlsbD0iI0MwQzBDMCIvPgo8Y2lyY2xlIGN4PSIzMCIgY3k9IjQwIiByPSI1IiBmaWxsPSIjMDBBREIyIi8+CjxjaXJjbGUgY3g9IjM2IiBjeT0iMzQiIHI9IjMiIGZpbGw9IiNGRjAwMDAiLz4KPHA+CjxsaW5lIHgxPSIxOCIgeTE9IjQwIiB4Mj0iNDIiIHkyPSI0MCIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjIiLz4KPHA+PGc+CjxwYXRoIGQ9Ik04MCA0MEMzNCA0MCAzOCAzNSA5MCAzNUgxMjBIMTUwQDE4MFYyMFoiIGZpbGw9IiMwMEFEQjIiLz4KPHA+PHBhdGggZD0iTTY1IDYwSDE4MFY3MEg2NVY2MFoiIGZpbGw9IiNEQzI2MjYiLz4KPHA+PHBhdGggZD0iTTY1IDc1SDE4MFY4NEg2NVY3NVoiIGZpbGw9IiNEQzI2MjYiLz4KPHA+PHBhdGggZD0iTTIwMCA2MEgyNDBWNzBIMjAwVjYwWiIgZmlsbD0iIzY2NjZBMCIvPgo8L2c+CjwvZz4KPC9zdmc+" alt="PSSL" class="client-logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDIwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJMQVNBIj4KPHA+PHBhdGggZD0iTTIwIDQwSDYwVjYwSDIwVjQwWiIgZmlsbD0iIzM1Mzk4MSIvPgo8cGF0aCBkPSJNNzAgNDBIMTE1VjYwSDcwVjQwWiIgZmlsbD0iIzM1Mzk4MSIvPgo8cGF0aCBkPSJNMTI1IDQwSDE2NVY2MEgxMjVWNDBaIiBmaWxsPSIjMzUzOTgxIi8+CjxwYXRoIGQ9Ik0xNzUgNDBIMTk1VjYwSDE3NVY0MFoiIGZpbGw9IiMzNTM5ODEiLz4KPHA+PGNpcmNsZSBjeD0iMzAiIGN5PSIyMCIgcj0iMTAiIGZpbGw9IiNGRjAwMDAiLz4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iMjAiIHI9IjEwIiBmaWxsPSIjRkYwMDAwIi8+CjxsaW5lIHgxPSIzMCIgeTE9IjMwIiB4Mj0iMTAwIiB5Mj0iMzAiIHN0cm9rZT0iI0ZGMDAwMCIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxsaW5lIHgxPSIxMDAiIHkxPSIzMCIgeDI9IjE3MCIgeTI9IjM1IiBzdHJva2U9IiNGRjAwMDAiIHN0cm9rZS13aWR0aD0iMyIvPgo8Y2lyY2xlIGN4PSIxNzAiIGN5PSIzNSIgcj0iMTAiIGZpbGw9IiNGRjAwMDAiLz4KPC9nPgo8L3N2Zz4=" alt="LASA" class="client-logo">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <a href="services.html">Google Ads</a>
+                    <a href="services.html">Facebook Ads</a>
+                    <a href="services.html">SEO</a>
+                    <a href="services.html">Social Media</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>WhatsApp Support Available</p>
+                    <p>Email: info@theadhustle.com</p>
+                    <p>Mon-Sat: 9AM-6PM</p>
+                </div>
+            </div>
+            <hr style="border: 1px solid rgba(255,255,255,0.2); margin: 2rem 0;">
+            <p>&copy; 2024 The Ad Hustle. Your growth, our mission.</p>
+        </div>
+    </footer>
+</body>
+</html>
